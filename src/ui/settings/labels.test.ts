@@ -82,7 +82,7 @@ describe('labels (T40)', () => {
 
   it('uses the tool terms in French', () => {
     const fr = tr('fr');
-    expect(fr('tuner.settings.tuning')).toBe("Accord de l'instrument");
+    expect(fr('tuner.settings.tuning')).toBe('Accord de l’instrument');
     expect(fr('tuner.feature.cents')).toBe('Cents et fréquence');
     expect(fr('core.music.transposition.Bb')).toBe('Instrument en Si♭');
     expect(fr('settings.visibility.intro')).toBe(

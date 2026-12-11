@@ -3,7 +3,7 @@
   "shell.launch.allTools": "Tous les outils",
   "shell.launch.allToolsHint": "Tous les outils, avec leurs dernières valeurs",
   "shell.launch.presets": "Préréglages",
-  "shell.launch.noPresets": "Aucun préréglage pour l'instant. Enregistrez-en un depuis Tous les outils.",
+  "shell.launch.noPresets": "Aucun préréglage pour l’instant. Enregistrez-en un depuis Tous les outils.",
   "shell.launch.toolCount.one": "{count} outil",
   "shell.launch.toolCount.other": "{count} outils",
   "shell.topbar.presetSwitcher": "Préréglage",
@@ -14,5 +14,5 @@
   "shell.lang.en": "English",
   "shell.lang.es": "Español",
   "shell.lang.fr": "Français",
-  "shell.settings.defaultPreset": "Préréglage ouvert au démarrage (saute l'écran d'accueil)"
+  "shell.settings.defaultPreset": "Préréglage ouvert au démarrage (saute l’écran d’accueil)"
 }

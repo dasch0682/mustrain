@@ -19,10 +19,25 @@ This file is the source of truth for all tickets in `/tickets` and GitHub Issues
 |---|---|
 | Tool / mode | One feature area (Tuner, Metronome…). Shown as a tab. |
 | Sub-mode | A mode inside a tool (e.g. Tuner → Listen / Play). |
-| Preset | Named, saved set of tools, modes and their settings. Saved only on purpose. FR: préréglage, ES: ajuste. |
+| Preset | Named, saved set of tools, modes and their settings. Saved only on purpose. See the UI glossary below. |
 | All tools | Built-in view with every tool. Not a preset. Locked tool list. Each tool remembers its last values. |
 | Piece *(later)* | A piece of music. Holds content (tempos, takes, tracks, score, practice time) and optional setting overrides. |
 | Active piece *(later)* | The piece currently selected; tools load and save its content. |
+
+### UI glossary (D30)
+
+One word per idea in every EN, ES and FR UI string. The test `src/core/i18n/glossary.test.ts` reads every `src/**/i18n/*.json` and fails on a ruled-out variant. Wording only; keys never change with it. Apostrophes: one form per language (EN and ES the straight `'`, FR the typographic `’`).
+
+| Idea | EN | ES | FR | Ruled out |
+|---|---|---|---|---|
+| The app | app | app | app | EN "application"; ES "aplicación"; FR "appli", "application" |
+| Settings | settings | configuración | réglages | ES "ajuste(s)" for settings, "parámetros"; FR "paramètres" |
+| Preset | preset | ajuste guardado | préréglage | ES bare "ajuste", "preajuste", "preset"; FR "preset" |
+| The Looper tool | Looper | Looper | Looper | EN lowercase "looper"; ES "Bucle", "looper"; FR "Boucle", "looper" |
+| A loop inside the Looper | loop | bucle | boucle | |
+| The Player's A–B feature | A–B loop / Loop A–B | Repetir A–B | Répéter A–B | ES "Bucle A–B"; FR "Boucle A–B" |
+| Reference pitch A4 | A4 | La4 | La4 | ES and FR "A4" |
+| Transposing instrument | B♭ instrument | Instrumento en Si♭ | Instrument en Si♭ | |
 
 ## 3. Navigation
 
@@ -49,7 +64,7 @@ This file is the source of truth for all tickets in `/tickets` and GitHub Issues
 - Applies to **every setting that makes sense at several levels**: A4 reference, transposition, note naming, theme, text size, language, sound volume, feature visibility, hands-free availability, "stop on leave" behaviours, etc.
 - **All tools** has no preset layer: app settings, then each tool's remembered values.
 - All settings are also reachable in a detailed settings menu (whole app, preset, or per tool, through each drawer's scope selector: D25), including the enabled languages (one list with the default marked, D16) and the default preset, each with a picker (D6). Internal state (e.g. "language setup completed") is not listed.
-- The settings menu is a **home** with grouped **drawers** (D23). Tools: Tuner, Metronome, Drone, Recorder, Looper (all listed whatever the view; each has the tool's own settings and its "Shown on screen" switches, none for Advanced settings panel controls: D27). Common settings: Notes and tuning (A4, transposition, note names, temperament), Hands-free (keyboard, pedal, tap zone), Display (theme, text size, sleep timeout). Application: Language and startup, Storage and backup (data space and limits), Help and feedback (send feedback, app version). Each home row summarises the current values in the current view's scope. Which setting is in which drawer is one static map (`src/ui/settings`); a test fails when a listed setting has no drawer. Route: `#/settings` (home), `#/settings/<drawer>[/<settingId>]` (`<settingId>`: T44); an unknown drawer shows the home; browser Back goes drawer → home → closed.
+- The settings menu is a **home** with grouped **drawers** (D23). Tools: Tuner, Metronome, Drone, Recorder, Looper (all listed whatever the view; each has the tool's own settings and its "Shown on screen" switches, none for Advanced settings panel controls: D27). Common settings: Notes and tuning (A4, transposition, note names, temperament), Hands-free (keyboard, pedal, tap zone), Display (theme, text size, sleep timeout). App: Language and startup, Storage and backup (data space and limits), Help and feedback (send feedback, app version). Each home row summarises the current values in the current view's scope. Which setting is in which drawer is one static map (`src/ui/settings`); a test fails when a listed setting has no drawer. Route: `#/settings` (home), `#/settings/<drawer>[/<settingId>]` (`<settingId>`: T44); an unknown drawer shows the home; browser Back goes drawer → home → closed.
 - **Scope selector** (D25): a radiogroup at the top of each tool and common drawer, with up to 3 scopes. Tool drawers: **Whole app** (level app, scope {}: the starting value for every preset and All tools), **Preset X** (level tool, scope {preset X, tool}; only when preset X is open and holds the tool), **All tools** (level tool, scope {tool}; only in the All tools view). Common drawers (Notes and tuning, Hands-free, Display): **Whole app** (app) and **Preset X** (level preset, scope {preset X}) when a preset is open. Default: the current view's scope when offered, else Whole app. App-only settings (sleep timeout, languages, default preset, data limits) have no selector and show "Applies to the whole app". At Preset X or All tools a tool drawer also shows, as the tool's own values, the shared values that tool reads (A4, transposition, note naming for Tuner and Drone; temperament for Drone; the three hands-free switches for tools with actions); at Whole app it links to Notes and tuning or Hands-free instead. In a tool drawer at Preset X, a value stored at preset level shows "From preset X" with "Clear the preset value" and "Use here" (copies it at tool level).
 
 ## 6. Presets and sharing
@@ -220,6 +235,7 @@ Decision log. Each entry: id, decision, date, `Affects:`, optional `Forbidden:` 
 - **D27** Features shown in a tool's Advanced settings panel have no visibility switch: the panel already keeps them off the main screen (owner decision 3), so its controls are always shown; only features of a tool's main screen or of More can be hidden. Settings schema v10 removes the 7 switches (`tuner.feature.sensitivity`, `tuner.feature.reference`, `metronome.feature.accents`, `.subdivisions`, `.silent`, `.countIn`, `.sound`). 2026-12-11. Affects: §1, §5, §9; D21; T11, T33, T34; `src/core/tools`, `src/core/schema`. Forbidden: `Any feature can be [h]idden`
 - **D28** The Hands-free menu entry, the keyboard shortcuts, the pedal options and the big tap zone are offered on every device: there is no pointer-type check (the app cannot tell a Bluetooth pedal from a keyboard). Supersedes the hands-free part of D20. Owner decision 1. 2026-12-11. Affects: §3, §8; T14, T32, T34; `src/ui/menu`. Forbidden: `any-[p]ointer`, `fine [p]ointer`
 - **D29** Backup, settings file and settings history are reached from Settings › Stockage et sauvegarde ("Storage and backup"), in a data group (save, restore) and a settings group (settings file, history), not from the app menu; the menu keeps the preset switcher, presets, hands-free, send feedback and settings. D8 unchanged: the two channels stay separate and no entry of one group opens the other's dialog. Owner decision 4. 2026-12-11. Affects: §3, §7; D20; T09, T27, T28, T32, T43; `src/ui/menu`, `src/ui/settings`, `src/ui/storage`.
+- **D30** The SPEC §2 glossary is the reference for EN/ES/FR UI wording (one word per idea: app, settings, preset, Looper, A–B repeat, La4), checked by a test over every `src/**/i18n/*.json` (`src/core/i18n/glossary.test.ts`); wording only: keys and the settings schema do not change. Owner choices. 2026-12-11. Affects: §2, §5; T45; all i18n files.
 
 ## 14. Feedback (core, D19)
 

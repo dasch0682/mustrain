@@ -10,14 +10,14 @@ Issue: #107 · Labels: `scope:mvp`, `phase:2`, `tool:core`
 
 ## Acceptance
 Levels (SPEC §13 D17): RL1 unit/component test, RL2 browser test with screenshots, RL3 human check.
-- [ ] [RL1] SPEC §2 has the glossary table (EN, ES, FR) with every row agreed by the owner
-- [ ] [RL1] The glossary test over all i18n files fails on each ruled-out variant (one failing sample per rule) and passes on the repo
-- [ ] [RL1] FR and ES name the Looper tool "Looper" in every string that names it; FR/ES Player A–B labels say "Répéter A–B" / "Repetir A–B"; FR and ES A4 say "La4" everywhere, incl. `tuner.advanced.a4`
-- [ ] [RL1] ES uses one word for settings everywhere; no ES string uses "ajuste(s)" for settings
-- [ ] [RL1] No FR string says "commune à tous les outils"
-- [ ] [RL2] Screenshots of the settings home, the Recorder take actions and the Tuner panel in EN, ES and FR at 360x740 show the glossary words
-- [ ] [RL1] Same keys in EN, ES and FR (existing key check passes); no key renamed
-- [ ] [RL1] SPEC §13 D30 recorded; swept files listed in the PR under "Decision propagation"; `npm run lint` passes
-- [ ] [RL1] No setting added, renamed, removed or reinterpreted: the settings schema snapshot test passes without a version bump
+- [x] [RL1] SPEC §2 has the glossary table (EN, ES, FR) with every row agreed by the owner
+- [x] [RL1] The glossary test over all i18n files fails on each ruled-out variant (one failing sample per rule) and passes on the repo
+- [x] [RL1] FR and ES name the Looper tool "Looper" in every string that names it; FR/ES Player A–B labels say "Répéter A–B" / "Repetir A–B"; FR and ES A4 say "La4" everywhere, incl. `tuner.advanced.a4`
+- [x] [RL1] ES uses one word for settings everywhere; no ES string uses "ajuste(s)" for settings
+- [x] [RL1] No FR string says "commune à tous les outils"
+- [x] [RL2] Screenshots of the settings home, the Recorder take actions and the Tuner panel in EN, ES and FR at 360x740 show the glossary words
+- [x] [RL1] Same keys in EN, ES and FR (existing key check passes); no key renamed
+- [x] [RL1] SPEC §13 D30 recorded; swept files listed in the PR under "Decision propagation"; `npm run lint` passes
+- [x] [RL1] No setting added, renamed, removed or reinterpreted: the settings schema snapshot test passes without a version bump
 
 Spec: [docs/SPEC.md](../docs/SPEC.md)

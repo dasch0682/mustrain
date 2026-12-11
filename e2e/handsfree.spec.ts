@@ -69,7 +69,7 @@ for (const { lang, menu, title } of LANGS) {
     await expect(page.getByTestId('handsfree-footer-tool')).toBeVisible();
     if (lang === 'fr') {
       await expect(page.getByTestId('handsfree-intro')).toHaveText(
-        "Démarrer ou arrêter un outil sans lâcher l'instrument.",
+        'Démarrer ou arrêter un outil sans lâcher l’instrument.',
       );
       await expect(page.getByTestId('handsfree-pedal-link')).toHaveText(
         'Associer les touches de la pédale ›',

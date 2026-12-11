@@ -1,1 +1,3 @@
-{ "core.presets.toolMode": "Modo" }
+{
+  "core.presets.toolMode": "Modo"
+}
