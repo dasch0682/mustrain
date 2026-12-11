@@ -48,7 +48,7 @@ const heading = (page: Page) => screen(page).getByRole('heading', { level: 2 });
 for (const [lang, groups, drawers] of [
   [
     'en',
-    ['Tools', 'Common settings', 'Application'],
+    ['Tools', 'Common settings', 'App'],
     [
       'Tuner',
       'Metronome',
@@ -65,13 +65,13 @@ for (const [lang, groups, drawers] of [
   ],
   [
     'fr',
-    ['Outils', 'Réglages communs', 'Application'],
+    ['Outils', 'Réglages communs', 'App'],
     [
       'Accordeur',
       'Métronome',
       'Bourdon',
       'Enregistreur',
-      'Boucle',
+      'Looper',
       'Notes et accord',
       'Mains libres',
       'Affichage',

@@ -413,7 +413,7 @@ describe('settings home (SPEC §13 D23)', () => {
     expect([...target.querySelectorAll('h3')].map((h) => h.textContent)).toEqual([
       'Tools',
       'Common settings',
-      'Application',
+      'App',
     ]);
     expect(names(target)).toEqual([
       'Tuner',

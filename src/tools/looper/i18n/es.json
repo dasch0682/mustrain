@@ -1,10 +1,10 @@
 {
-  "looper.name": "Bucle",
+  "looper.name": "Looper",
   "looper.feature.tracks": "Lista de pistas",
   "looper.import": "Importar archivo de audio o vídeo",
   "looper.importing": "Importando…",
   "looper.import.hint": "Se usa el audio de un archivo de vídeo. Hasta {size} MB por archivo.",
-  "looper.noStorage": "El almacenamiento de la aplicación no está disponible: el archivo elegido se reproduce, pero no se guarda.",
+  "looper.noStorage": "El almacenamiento de la app no está disponible: el archivo elegido se reproduce, pero no se guarda.",
   "looper.notice.imported": "Importado «{name}».",
   "looper.notice.existing": "«{name}» ya está en la lista.",
   "looper.notice.opened": "«{name}» está listo para practicar con él.",

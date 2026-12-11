@@ -1,10 +1,10 @@
 {
-  "looper.name": "Boucle",
+  "looper.name": "Looper",
   "looper.feature.tracks": "Liste des pistes",
   "looper.import": "Importer un fichier audio ou vidéo",
   "looper.importing": "Importation…",
   "looper.import.hint": "L’audio d’un fichier vidéo est utilisé. Jusqu’à {size} Mo par fichier.",
-  "looper.noStorage": "Le stockage de l’application n’est pas disponible : le fichier choisi est lu, mais il n’est pas conservé.",
+  "looper.noStorage": "Le stockage de l’app n’est pas disponible : le fichier choisi est lu, mais il n’est pas conservé.",
   "looper.notice.imported": "« {name} » importé.",
   "looper.notice.existing": "« {name} » est déjà dans la liste.",
   "looper.notice.opened": "« {name} » est prêt pour jouer avec.",

@@ -2,7 +2,7 @@
   "cleanup.open": "Liberar espacio",
   "cleanup.title": "Liberar espacio",
   "cleanup.close": "Cerrar",
-  "cleanup.intro": "Aquí solo se pueden borrar datos que nada usa, y solo tras tu confirmación. Nunca se borra nada automáticamente. Los ajustes y los ajustes guardados no son datos y nunca aparecen.",
+  "cleanup.intro": "Aquí solo se pueden borrar datos que nada usa, y solo tras tu confirmación. Nunca se borra nada automáticamente. La configuración y los ajustes guardados no son datos y nunca aparecen.",
   "cleanup.loading": "Cargando…",
   "cleanup.bar.summary": "En uso {used} MB, sin usar {unused} MB, libres {free} MB antes del límite de {limit} MB",
   "cleanup.bar.used": "En uso: {size} MB",

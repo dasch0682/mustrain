@@ -61,7 +61,7 @@ test('FR tuner drawer: sensitivity hint and instrument tuning label', async ({ p
     own.locator('[data-setting="tuner.sensitivity"] [data-testid="setting-hint"]'),
   ).toHaveText('Plus haut pour un instrument doux. Plus bas dans un lieu bruyant.');
   await expect(own.locator('[data-setting="tuner.tuning"] label')).toHaveText(
-    "Accord de l'instrument",
+    'Accord de l’instrument',
   );
   await expect(page.getByTestId('drawer-features')).toContainText('Cents et fréquence');
 });

@@ -6,7 +6,7 @@
   "shell.launch.noPresets": "Aún no hay ajustes guardados. Guarda uno desde Todas las herramientas.",
   "shell.launch.toolCount.one": "{count} herramienta",
   "shell.launch.toolCount.other": "{count} herramientas",
-  "shell.topbar.presetSwitcher": "Ajuste",
+  "shell.topbar.presetSwitcher": "Ajuste guardado",
   "shell.topbar.launch": "Elegir…",
   "shell.topbar.language": "Idioma",
   "shell.tabs.label": "Herramientas",
@@ -14,5 +14,5 @@
   "shell.lang.en": "English",
   "shell.lang.es": "Español",
   "shell.lang.fr": "Français",
-  "shell.settings.defaultPreset": "Ajuste que se abre al inicio (omite la pantalla de inicio)"
+  "shell.settings.defaultPreset": "Ajuste guardado que se abre al inicio (omite la pantalla de inicio)"
 }
